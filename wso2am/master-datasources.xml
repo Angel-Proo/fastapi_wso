@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<datasources>
+  <!-- WSO2_SHARED_DB: Registry and User Management Database -->
+  <datasource>
+    <name>WSO2_SHARED_DB</name>
+    <description>Database for shared data like user management and registry</description>
+    <jndiConfig>
+      <name>jdbc/WSO2SharedDB</name>
+    </jndiConfig>
+    <definition type="RDBMS">
+      <configuration>
+        <url>jdbc:postgresql://postgres:5432/shared_db</url>
+        <username>wso2user</username>
+        <password>wso2pass</password>
+        <driverClassName>org.postgresql.Driver</driverClassName>
+        <maxActive>50</maxActive>
+        <maxWait>60000</maxWait>
+        <validationQuery>SELECT 1</validationQuery>
+        <defaultAutoCommit>false</defaultAutoCommit>
+        <testOnBorrow>true</testOnBorrow>
+        <testWhileIdle>true</testWhileIdle>
+        <validationInterval>30000</validationInterval>
+      </configuration>
+    </definition>
+  </datasource>
+
+  <!-- WSO2AM_DB: API Manager Database -->
+  <datasource>
+    <name>WSO2AM_DB</name>
+    <description>Database for API Manager specific data</description>
+    <jndiConfig>
+      <name>jdbc/WSO2AMDB</name>
+    </jndiConfig>
+    <definition type="RDBMS">
+      <configuration>
+        <url>jdbc:postgresql://postgres:5432/apim_db</url>
+        <username>wso2user</username>
+        <password>wso2pass</password>
+        <driverClassName>org.postgresql.Driver</driverClassName>
+        <maxActive>50</maxActive>
+        <maxWait>60000</maxWait>
+        <validationQuery>SELECT 1</validationQuery>
+        <defaultAutoCommit>false</defaultAutoCommit>
+        <testOnBorrow>true</testOnBorrow>
+        <testWhileIdle>true</testWhileIdle>
+        <validationInterval>30000</validationInterval>
+      </configuration>
+    </definition>
+  </datasource>
+
+  <!-- WSO2_CARBON_DB: Carbon Registry Database (for local operations) -->
+  <datasource>
+    <name>WSO2_CARBON_DB</name>
+    <description>Datasource for WSO2 Carbon (local registry operations)</description>
+    <jndiConfig>
+      <name>jdbc/WSO2CarbonDB</name>
+    </jndiConfig>
+    <definition type="RDBMS">
+      <configuration>
+        <url>jdbc:postgresql://postgres:5432/shared_db</url>
+        <username>wso2user</username>
+        <password>wso2pass</password>
+        <driverClassName>org.postgresql.Driver</driverClassName>
+        <maxActive>50</maxActive>
+        <maxWait>60000</maxWait>
+        <validationQuery>SELECT 1</validationQuery>
+        <defaultAutoCommit>false</defaultAutoCommit>
+        <testOnBorrow>true</testOnBorrow>
+        <testWhileIdle>true</testWhileIdle>
+        <validationInterval>30000</validationInterval>
+      </configuration>
+    </definition>
+  </datasource>
+</datasources>

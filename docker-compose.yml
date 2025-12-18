@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  # --- Base de datos PostgreSQL para WSO2 (shared_db y apim_db) ---
+  postgres:
+    image: postgres:15
+    container_name: wso2_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: wso2user
+      POSTGRES_PASSWORD: wso2pass
+      POSTGRES_DB: postgres
+    ports:
+      # Puerto externo (acceso desde host/VS Code) : Puerto interno (dentro del contenedor)
+      # Cambiado a 5433 para evitar conflicto con PostgreSQL local
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./wso2am/01-init-db.sql:/docker-entrypoint-initdb.d/01-init-db.sql:ro
+      - ./wso2am/02-shared-db-schema.sql:/docker-entrypoint-initdb.d/02-shared-db-schema.sql:ro
+      - ./wso2am/03-apim-db-schema.sql:/docker-entrypoint-initdb.d/03-apim-db-schema.sql:ro
+      - ./wso2am/pg_hba.conf:/var/lib/postgresql/pg_hba.conf:ro
+    command:
+      - "postgres"
+      - "-c"
+      - "hba_file=/var/lib/postgresql/pg_hba.conf"
+    networks:
+      - wso2_net
+
+  # --- WSO2 API Manager ---
+  wso2am:
+    build: ./wso2am
+    image: local/wso2am:custom
+    container_name: wso2am
+    restart: unless-stopped
+    ports:
+      - "9443:9443"   # Consola administrativa (HTTPS)
+      - "8243:8243"   # Gateway HTTPS (API traffic)
+      - "8280:8280"   # Gateway HTTP (API traffic)
+    volumes:
+      - wso2am_repo:/home/wso2carbon/repository
+    networks:
+      - wso2_net
+    depends_on:
+      - postgres
+
+  # --- Microservicio: Clientes ---
+  unicore-clientes:
+    build: ./clientes
+    container_name: unicore-clientes
+    ports:
+      - "8001:80"
+    networks:
+      - wso2_net
+    depends_on:
+      - wso2am
+
+  # --- Microservicio: Productos ---
+  unicore-productos:
+    build: ./productos
+    container_name: unicore-productos
+    ports:
+      - "8002:80"
+    networks:
+      - wso2_net
+    depends_on:
+      - wso2am
+
+volumes:
+  wso2am_repo:
+  postgres_data:
+
+networks:
+  wso2_net:
+    driver: bridge

@@ -1,0 +1,247 @@
+# ==============================================
+# PYTHON - Ambiente Virtual y Caché
+# ==============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+ENV/
+env/
+.venv
+env.bak/
+venv.bak/
+.env
+.env.local
+.env.*.local
+
+# ==============================================
+# IDE Y EDITORES
+# ==============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
+.classpath
+.c9/
+*.iml
+out/
+.gradle
+.codenal
+
+# ==============================================
+# DOCKER Y VOLÚMENES
+# ==============================================
+# No incluir volúmenes de datos persistentes
+postgres_data/
+wso2am_repo/
+mysql_data/
+
+# Archivos de Docker build
+.dockerignore
+
+# ==============================================
+# LOGS Y TEMPORALES
+# ==============================================
+*.log
+logs/
+*.log.*
+*.out
+
+# Archivos temporales
+*.tmp
+*.temp
+.tmp/
+temp/
+
+# ==============================================
+# BASES DE DATOS Y ESTADO
+# ==============================================
+*.db
+*.sqlite
+*.sqlite3
+*.sql.bak
+dump.sql
+.pgadmin4/
+postgres-data/*
+
+# ==============================================
+# CONFIGURACIÓN SENSITIVA
+# ==============================================
+# Archivos de configuración local (si se crean)
+.env.production
+.env.development
+config.local.yml
+secrets/
+*.pem
+*.key
+*.crt
+.credentials
+
+# ==============================================
+# DEPENDENCIAS
+# ==============================================
+node_modules/
+npm-debug.log
+yarn-error.log
+.npm/
+
+# ==============================================
+# SISTEMA OPERATIVO
+# ==============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ==============================================
+# TESTING Y COVERAGE
+# ==============================================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+.nose*
+.xdist
+
+# ==============================================
+# JUPYTER NOTEBOOKS
+# ==============================================
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+.jupyter/
+
+# ==============================================
+# COMPILADOS Y EJECUTABLES
+# ==============================================
+*.o
+*.a
+*.so
+*.dll
+*.exe
+*.out
+
+# ==============================================
+# ARCHIVOS DE RESPALDO
+# ==============================================
+*.bak
+*.backup
+*.swp
+*.swo
+*~
+.orig
+
+# ==============================================
+# APLICACIONES Y DEPENDENCIAS ESPECÍFICAS
+# ==============================================
+
+# FastAPI
+.fastapi/
+
+# WSO2 (solo archivos de runtime, no de config)
+wso2am/carbon.log
+wso2am/*.log
+
+# PostgreSQL
+postgresql/
+pgadmin/
+
+# ==============================================
+# ARCHIVOS DE SISTEMA GIT
+# ==============================================
+.git/
+.gitmodules
+.gitattributes
+
+# ==============================================
+# COMPILACIÓN Y BUILD
+# ==============================================
+target/
+build/
+dist/
+.gradle/
+.maven/
+
+# ==============================================
+# DOCUMENTACIÓN GENERADA
+# ==============================================
+site/
+docs/build/
+
+# ==============================================
+# OTROS
+# ==============================================
+*.md~
+*.bak
+.versionrc
+.releaserc
+release.json
+
+# Certificados y llaves (si se generan)
+*.pem
+*.key
+*.csr
+*.crt
+
+# Archivos de estado de Docker
+docker-compose.override.yml
+
+# Cache de npm y yarn
+.npm
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.yarn/install-state.gz
+
+# ==============================================
+# PROYECTO ESPECÍFICO
+# ==============================================
+
+# Archivos temporales de WSO2
+wso2am/work/
+wso2am/tmp/
+
+# Archivos generados por Docker
+docker/
+.docker/
+
+# Base de datos H2 de WSO2 (si se crea localmente)
+*.h2.db
+
+# Archivos de configuración específicos del usuario
+.idea/
+.vscode/
+*.sublime-*
+.DS_Store
